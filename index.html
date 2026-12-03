@@ -194,13 +194,15 @@ footer{padding-bottom:25px}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let records=JSON.parse(localStorage.getItem('profitCoachRecords')||'[]');
-let tests=JSON.parse(localStorage.getItem('profitCoachTests')||'[]');
-const today=new Date().toISOString().slice(0,10);
+function readStore(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(e){return []}}
+let records=readStore('profitCoachRecords');
+let tests=readStore('profitCoachTests');
+const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 ['date','quickDate','testDate'].forEach(id=>$(id).value=today);
 const pageNames={0:'Zondag',1:'Maandag',2:'Dinsdag',3:'Woensdag',4:'Donderdag',5:'Vrijdag',6:'Zaterdag'};
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.page));if(b.dataset.page==='progress')renderProgress();if(b.dataset.page==='logpage')renderHistory();if(b.dataset.page==='testpage')renderTests();if(b.dataset.page==='dash')renderDash()});
-function save(){localStorage.setItem('profitCoachRecords',JSON.stringify(records));localStorage.setItem('profitCoachTests',JSON.stringify(tests))}
+function openPage(page){const section=$(page);if(!section)return;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s===section));const navPage=({timerpage:'morepage',testpage:'morepage',logpage:'morepage'})[page]||page;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===navPage));if(page==='progress')renderProgress();if(page==='logpage')renderHistory();if(page==='testpage')renderTests();if(page==='dash')renderDash();window.scrollTo({top:0,behavior:'instant'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+function save(){try{localStorage.setItem('profitCoachRecords',JSON.stringify(records));localStorage.setItem('profitCoachTests',JSON.stringify(tests));return true}catch(e){alert('Opslaan lukt niet. Controleer de opslagruimte of browserinstellingen.');return false}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toSeconds(v){if(!v)return 0;let m=String(v).match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):0}
 function fmtTime(sec){return sec?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'—'}
@@ -208,7 +210,7 @@ function renderDash(){
  let day=new Date().getDay(),plan=({2:'Vandaag: hardlopen + bovenlichaam. Begin met je intervaltraining.',4:'Vandaag: benen + buik. Werk gecontroleerd en houd je sit-upsets technisch strak.',6:'Vandaag: PROFIT-circuit. Start met 2 rondes en bouw alleen op als je techniek goed blijft.'})[day]||`Volgende vaste training: ${day<2?'dinsdag':day<4?'donderdag':day<6?'zaterdag':'dinsdag'}.`;
  $('todayPlan').textContent=plan;$('dashCount').textContent=records.length;$('dashTests').textContent=tests.length;
  let sit=Math.max(34,...records.map(r=>Number(r.situps)||0),...tests.map(t=>Number(t.sit)||0));$('dashSit').textContent=`${sit} / 40`;$('dashSitSub').textContent=`${Math.min(100,Math.round(sit/40*100))}% van je doel`;
- let last=records[0];$('dashLast').textContent=last?last.date.slice(5):'—';$('dashLastSub').textContent=last?last.day:'Nog geen training';
+ let last=records[0];$('dashLast').textContent=last&&last.date?String(last.date).slice(5):'—';$('dashLastSub').textContent=last?last.day:'Nog geen training';
 }
 $('quickSave').onclick=()=>{let v=$('quickSit').value;if(v===''){$('quickMsg').textContent='Vul je aantal sit-ups in.';return}records.unshift({date:$('quickDate').value,day:'Sit-upmeting',situps:v,notes:'Snelle sit-upregistratie'});save();$('quickMsg').textContent='Sit-upscore opgeslagen!';$('quickSit').value='';renderDash();renderProgress()};
 $('saveLog').onclick=()=>{let r={date:$('date').value,day:$('day').value};['situps','pushups','squats','burpees','trx','run','runTime','rowTime','notes'].forEach(k=>r[k]=$(k).value);if(!r.date){$('logMsg').textContent='Vul een datum in.';return}records.unshift(r);save();$('logMsg').textContent='Training opgeslagen!';renderHistory();renderProgress();renderDash()};
@@ -270,7 +272,7 @@ function openExercise(i){let e=exerciseData[i];$('exerciseDetail').classList.rem
 $('closeExercise').onclick=()=>{$('exerciseDetail').classList.add('hidden');$('exerciseGrid').scrollIntoView({behavior:'smooth',block:'start'})};
 
 
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.goto;const target=document.querySelector(`.nav button[data-page="${id}"]`);if(target)target.click();}));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.goto)));
 
 renderExerciseLibrary();renderHistory();renderProgress();renderTests();renderDash();
 </script></body></html>
