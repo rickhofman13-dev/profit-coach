@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>PROFIT Coach</title>
+<style>
+:root{--bg:#0a1220;--panel:#141f31;--panel2:#1d2b42;--line:#2c3c55;--txt:#f5f7fb;--muted:#aab8ca;--green:#65d6a5;--yellow:#f4c66b;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 18px;background:linear-gradient(140deg,#18334b,#101827);border-bottom:1px solid var(--line)}
+header h1{font-size:27px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:10px 13px 100px}.nav{display:flex;gap:7px;overflow:auto;position:sticky;top:0;background:var(--bg);padding:9px 0;z-index:3}
+.nav button{white-space:nowrap;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel);color:var(--txt);font-weight:650}.nav button.on{background:var(--green);color:#082116;border-color:var(--green)}
+section{display:none}section.on{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:11px;border-radius:20px;padding:5px 8px;color:var(--green);background:#193b35}
+.item{border-top:1px solid var(--line);padding:11px 0}.item:first-of-type{border-top:0}.item p{margin:4px 0;color:var(--muted);font-size:13px}
+button,.btn{cursor:pointer}.btn{border:0;border-radius:11px;padding:11px 13px;background:var(--panel2);color:var(--txt);font-weight:650}.btn.primary{background:var(--green);color:#082116}.btn.danger{background:#512a35;color:#ffdce0}.btn.full{width:100%;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:12px}.stat strong{display:block;font-size:23px;margin:4px 0}.stat small{color:var(--muted)}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 4px}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #354760;background:#0d1727;color:var(--txt);font:inherit}
+input[type=number]{appearance:textfield}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bar{height:8px;background:#293950;border-radius:20px;overflow:hidden;margin:8px 0}.bar span{height:100%;display:block;background:var(--green)}
+.timer{text-align:center;padding:15px 0}.clock{font-size:58px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}.timer .btn{min-width:88px;margin:4px}
+.hidden{display:none!important}.historyrow{border-top:1px solid var(--line);padding:10px 0}.historyrow:first-child{border-top:0}
+canvas{width:100%;height:190px;background:#0e1929;border-radius:12px;margin-top:8px}
+.notice{border-left:3px solid var(--green);padding:10px 12px;background:#102b2a;border-radius:8px;color:#d9fff0;font-size:13px;line-height:1.4}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:600px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.exercise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.exercise-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px;text-align:left;color:var(--txt);width:100%}
+.exercise-card svg{width:100%;height:100px;display:block;background:#0d1929;border-radius:9px;margin-bottom:8px}
+.exercise-card b{display:block;font-size:14px}.exercise-card small{color:var(--muted)}
+.guide-visual{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guide-visual figure{margin:0;background:#0d1929;border-radius:12px;padding:7px}
+.guide-visual svg{width:100%;height:145px;display:block}
+.guide-visual figcaption{font-size:12px;color:var(--muted);text-align:center}
+.muscle-tag{display:inline-block;background:#163c55;color:#8ed8ff;border-radius:20px;padding:5px 8px;font-size:11px;margin:3px 3px 3px 0}
+
+/* PROFIT Coach visual refresh */
+:root{--bg:#06111e;--panel:#0d1d2e;--panel2:#11263b;--line:#294761;--txt:#f5f8fc;--muted:#b4c5d6;--green:#16a8ff}
+body{background:radial-gradient(ellipse at 50% -15%,#173b5b 0%,#091727 42%,#050d17 100%);background-attachment:fixed}
+header{background:linear-gradient(115deg,rgba(6,19,33,.98),rgba(12,43,69,.96));border-bottom:1px solid #31516c;padding:24px 18px 22px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-55px;top:-85px;background:radial-gradient(circle,rgba(22,168,255,.25),transparent 70%)}
+header h1{font-size:31px;letter-spacing:-.7px;font-style:italic;font-weight:850}
+header h1:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b7ff;margin-left:7px;vertical-align:top;box-shadow:0 0 16px #20b7ff}
+header p{font-size:13px;letter-spacing:.2px}
+main{max-width:780px;padding:9px 13px 105px}
+.nav{top:0;padding:10px 0 12px;background:rgba(5,14,24,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(47,76,101,.35)}
+.nav button{border-radius:12px;background:#102338;border-color:#294761;box-shadow:0 5px 16px rgba(0,0,0,.14)}
+.nav button.on{background:linear-gradient(135deg,#0d9af3,#0876cf);color:white;border-color:#27b4ff;box-shadow:0 5px 18px rgba(0,145,255,.25)}
+.card{background:linear-gradient(145deg,rgba(17,39,59,.97),rgba(9,24,39,.98));border:1px solid #31516c;border-radius:19px;box-shadow:0 8px 24px rgba(0,0,0,.17);padding:16px}
+h2{font-size:19px;letter-spacing:-.25px}
+h3{font-size:15px}
+.tag{background:#0b3d5d;color:#70ceff}
+.btn.primary{background:linear-gradient(135deg,#13aaff,#0878d3);color:#fff}
+.stat{background:linear-gradient(145deg,#17344d,#102338);border:1px solid #294c69;border-radius:15px}
+.item{border-color:#29445d}
+.notice{background:#0d2b42;border-left-color:#14aaff;color:#d9f2ff}
+.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exercise-card{background:linear-gradient(145deg,#142f48,#0c1e30);border:1px solid #31516c;border-radius:15px;padding:9px;box-shadow:0 5px 15px rgba(0,0,0,.16)}
+.exercise-card svg{height:112px;background:linear-gradient(135deg,#142b40,#081522);border:1px solid #294761}
+.exercise-card b{font-size:14px;margin:4px 1px}
+.exercise-card small{font-size:11px}
+.guide-visual figure{background:linear-gradient(135deg,#142b40,#081522);border:1px solid #31516c}
+.guide-visual svg{height:160px}
+.muscle-tag{background:#073a5c;color:#8bd9ff;border:1px solid #15577e}
+input,select,textarea{background:#081726;border-color:#31516c}
+canvas{border:1px solid #294761}
+@media(min-width:650px){.exercise-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+:root{--bg:#020c16;--panel:#071b2b;--panel2:#0d2940;--line:#28516f;--txt:#f7fbff;--muted:#b6c8d8;--green:#00a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#061a2b 0%,#020b14 48%,#01070d 100%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header.app-header{height:82px;padding:13px 18px;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#061827,#0b2b45);border-bottom:1px solid #244a67}
+.brandmark{width:44px;height:44px;border:2px solid #18aaff;border-radius:14px;display:grid;place-items:center;color:#19adff;font-size:28px;box-shadow:0 0 20px #007fc955}
+.app-header h1{font-size:26px;line-height:1;margin:0;font-weight:900;font-style:italic;letter-spacing:-.7px}
+.app-header h1 em{color:#13aaff}.app-header p{font-size:9px;letter-spacing:1.5px;color:#a8c6dc;margin:5px 0 0}
+.settings{margin-left:auto;font-size:24px;color:#d8eafa}
+main{max-width:560px;margin:0 auto;padding:10px 12px 110px}
+.nav.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;max-width:560px;margin:auto;height:76px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:rgba(2,12,22,.97);border-top:1px solid #31516b;backdrop-filter:blur(16px)}
+.nav.bottom-nav button{border:0;background:transparent;color:#d5e5f2;border-radius:10px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:none}
+.nav.bottom-nav button .navico{font-size:25px;line-height:28px;font-weight:700}
+.nav.bottom-nav button small{font-size:10px}
+.nav.bottom-nav button.on{color:#11b5ff;background:transparent}
+.nav.bottom-nav button.on .navico{filter:drop-shadow(0 0 6px #00aaff)}
+section{display:none}section.on{display:block}
+.card{background:linear-gradient(145deg,#0b2539,#061827);border:1px solid #315873;border-radius:17px;padding:14px;margin:11px 0;box-shadow:0 8px 20px #0005}
+h2{font-size:18px;margin:0 0 9px}h3{font-size:14px;margin:0 0 5px}.muted{color:#b4c7d7;font-size:12px;line-height:1.45}
+.hero-card{overflow:hidden;border:1px solid #315873;border-radius:19px;margin:6px 0 12px;background:linear-gradient(130deg,#0c2d48,#041321)}
+.hero-art{height:230px;position:relative;overflow:hidden;background:radial-gradient(circle at 72% 38%,#1678a5 0,#0a3858 14%,transparent 42%),linear-gradient(120deg,#061624,#0b304b 55%,#06121f)}
+.hero-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 24px,#ffffff08 25px 26px),radial-gradient(ellipse at 75% 100%,#008dd833,transparent 45%)}
+.hero-glow{position:absolute;width:175px;height:175px;right:30px;top:15px;border-radius:50%;background:radial-gradient(circle,#15aaff55,transparent 68%);filter:blur(6px)}
+.hero-emblem{position:absolute;right:34px;top:25px;font-size:110px;color:#9bdfff22}
+.hero-copy{position:absolute;left:18px;bottom:18px;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:#58caff;font-weight:800}
+.hero-copy h2{font-size:25px;margin:7px 0 3px}.hero-copy p{margin:0;font-size:13px;color:#e0edf7}
+.today-strip{padding:10px 14px;background:#061725;border-top:1px solid #315873;font-size:12px}
+.dashboard-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shortcut,.tile{position:relative;min-height:112px;text-align:center;border:1px solid #315873;border-radius:16px;background:linear-gradient(145deg,#0c2b43,#061725);color:#f5fbff;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.shortcut span,.tile span{font-size:29px;color:#08adff;line-height:32px}.shortcut b,.tile b{font-size:15px}.shortcut small,.tile small{font-size:11px;color:#c1d2df}.shortcut i{position:absolute;right:7px;top:7px;background:#08a9ff;border-radius:12px;padding:3px 6px;font-size:9px;font-style:normal}
+.week-card{margin-top:12px}.week-days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.week-days div{height:70px;border:2px solid #315873;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;width:70px}.week-days b{font-size:17px}.week-days small{font-size:9px;color:#9db7cb;text-align:center}
+.grid{gap:8px}.stat{background:#0b2940;border:1px solid #315873;border-radius:14px}.stat strong{font-size:22px}
+.tag{background:#073c5e;color:#73d1ff}.btn.primary{background:#079fe9;color:white}
+.item{border-color:#284c66}.item p{color:#b8cbd9}
+.notice{background:#082c43;border-left-color:#08aaff;color:#e1f5ff}
+.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.exercise-card{background:linear-gradient(145deg,#0c2b43,#061725);border:1px solid #315873;border-radius:15px;padding:8px;color:#f5fbff}
+.exercise-card svg{height:116px;background:#081b2a;border:1px solid #315873}
+.exercise-card b{font-size:13px}.exercise-card small{font-size:10px;color:#b5c9d9}
+.guide-visual figure{background:#081b2a;border:1px solid #315873;border-radius:13px}
+.guide-visual svg{height:150px}.guide-visual figcaption{color:#c4d7e5}
+.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+input,select,textarea{background:#061725;border-color:#315873}
+canvas{background:#061725;border:1px solid #315873}
+footer{padding-bottom:25px}
+@media(min-width:600px){main{padding-top:18px}.hero-art{height:250px}}
+</style></head>
+<body>
+<header class="app-header"><div class="brandmark">✦</div><div><h1>PROFIT <em>Coach</em></h1><p>JOUW PERSOONLIJKE TRAININGSCOACH</p></div><div class="settings">⚙</div></header>
+<main>
+<nav class="nav bottom-nav">
+<button class="on" data-page="dash"><span class="navico">⌂</span><small>Home</small></button>
+<button data-page="home"><span class="navico">▦</span><small>Schema</small></button>
+<button data-page="exercises"><span class="navico">⚒</span><small>Oefeningen</small></button>
+<button data-page="progress"><span class="navico">▥</span><small>Voortgang</small></button>
+<button data-page="morepage"><span class="navico">•••</span><small>Meer</small></button>
+</nav>
+<section id="dash" class="on">
+<div class="hero-card"><div class="hero-art"><div class="hero-glow"></div><div class="hero-emblem">✦</div><div class="hero-copy"><span class="eyebrow">JOUW DOEL • EIND APRIL</span><h2>Goedemiddag!</h2><p id="greeting">Klaar voor je volgende training?</p></div></div><div class="today-strip" id="todayPlan"></div></div>
+<div class="dashboard-shortcuts">
+<button class="shortcut" data-goto="home"><span>▦</span><b>Trainingsschema</b><small>Dinsdag, donderdag, zaterdag</small></button>
+<button class="shortcut" data-goto="exercises"><span>⚒</span><b>Oefeningen</b><small>Uitleg met beelden</small><i>NIEUW</i></button>
+<button class="shortcut" data-goto="testpage"><span>⌁</span><b>PROFIT-test</b><small>Registreer je resultaten</small></button>
+<button class="shortcut" data-goto="progress"><span>▥</span><b>Voortgang</b><small>Scores en statistieken</small></button>
+</div>
+<div class="card week-card"><div class="row"><h2>Deze week</h2><span class="muted">0 / 3 trainingen voltooid</span></div><div class="week-days"><div><b>Di</b><small>Hardlopen</small></div><div><b>Do</b><small>Benen + buik</small></div><div><b>Za</b><small>PROFIT</small></div></div></div>
+<div class="grid">
+<div class="stat"><small>Beste sit-ups (1 min)</small><strong id="dashSit">34 / 40</strong><small id="dashSitSub">Startniveau → doel</small></div>
+<div class="stat"><small>Trainingen gelogd</small><strong id="dashCount">0</strong><small>Alle opgeslagen sessies</small></div>
+<div class="stat"><small>Laatste training</small><strong id="dashLast">—</strong><small id="dashLastSub">Nog geen training</small></div>
+<div class="stat"><small>PROFIT-testen</small><strong id="dashTests">0</strong><small>Volledige testregistraties</small></div>
+</div>
+<div class="card"><h2>Snelle registratie sit-ups</h2><p class="muted">Doe een test van één minuut en sla je score hier direct op.</p><div class="twocol"><div><label for="quickSit">Sit-ups in 1 minuut</label><input id="quickSit" type="number" min="0" placeholder="Bijv. 34"></div><div><label for="quickDate">Datum</label><input id="quickDate" type="date"></div></div><button class="btn primary full" id="quickSave">Sla sit-upscore op</button><p class="muted" id="quickMsg"></p></div>
+<div class="card"><h2>Jouw eerstvolgende aandachtspunt</h2><p class="muted">Sit-ups train je drie keer per week: dinsdag 3 × 15 gecontroleerd, donderdag 3 × 20 op uithoudingsvermogen en zaterdag 3 × 1 minuut op tempo. Bouw geleidelijk op; niet iedere set maximaal.</p></div>
+<div class="card"><h2>Trainingsherinnering</h2><p class="muted">Je vaste trainingsdagen zijn dinsdag, donderdag en zaterdag. Open de app op die dagen voor je dagschema. Deze versie stuurt geen pushmeldingen wanneer de app gesloten is.</p></div>
+</section>
+<section id="home">
+<div class="card"><div class="row"><h2>Jouw trainingsweek</h2><span class="tag">3 dagen • max. 60 min</span></div><p class="muted">Train met ongeveer 2 herhalingen in reserve. Noteer na elke training je resultaten. Gegevens worden lokaal in deze browser opgeslagen.</p></div>
+<div class="card day-card"><h2>🏃 Dinsdag — Hardlopen + Bovenlichaam</h2><p class="muted">Hardlopen, borst, rug, armen en buik</p><p class="muted">Hardlopen blijft vast onderdeel van dinsdag. Daarna normale krachttraining op apparaten en kabels. Richttijd: ongeveer 60 minuten.</p>
+<div class="item"><h3>Warming-up</h3><p>5 min stevig wandelen.</p></div>
+<div class="item"><h3>Hardlopen — interval</h3><p>6 × (1:30 rustig joggen + 1:30 wandelen) = 18 min interval.</p></div>
+<div class="item"><h3>Uitlopen</h3><p>3 min rustig wandelen.</p></div>
+<div class="item"><h3>Chest press</h3><p>3 × 10 • borst • 60–75 sec rust</p></div>
+<div class="item"><h3>Lat pulldown</h3><p>3 × 10 • rug • 60–75 sec rust</p></div>
+<div class="item"><h3>Seated row</h3><p>2 × 10 • rug • 60 sec rust</p></div>
+<div class="item"><h3>Biceps curl machine</h3><p>2 × 10–12 • armen • 60 sec rust</p></div>
+<div class="item"><h3>Triceps pushdown (kabel)</h3><p>2 × 10–12 • armen • licht en pijnvrij</p></div>
+<div class="item"><h3>Sit-ups</h3><p>3 × 15 • buik • 45–60 sec rust</p></div>
+<div class="notice">Houd de gewichten beheersbaar en train je schouder binnen een comfortabele, pijnvrije bewegingsuitslag. Als je tijd tekortkomt, doe dan één set minder bij de arm-oefeningen; sla de hardlooptraining niet over.</div></div>
+<div class="card day-card"><h2>▦ Donderdag — Benen + Buik</h2><p class="muted">Gewone basisoefeningen op fitnessapparaten, met extra aandacht voor je buikspieren.</p><div class="item"><h3>Leg press</h3><p>3 × 10–12 • bovenbenen en billen • 75–90 sec rust</p></div><div class="item"><h3>Leg extension</h3><p>3 × 10–12 • voorkant bovenbenen • 60 sec rust</p></div><div class="item"><h3>Seated leg curl</h3><p>3 × 10–12 • achterkant bovenbenen • 60 sec rust</p></div><div class="item"><h3>Calf raise machine</h3><p>2 × 12–15 • kuiten • 60 sec rust</p></div><div class="item"><h3>Abdominal crunch machine</h3><p>3 × 12–15 • buik • rustig en gecontroleerd</p></div><div class="item"><h3>Sit-ups</h3><p>3 × 20 • buik • 45–60 sec rust</p></div></div>
+<div class="card day-card"><h2>▦ Zaterdag — PROFIT Circuit</h2><p class="muted">Begin met 2 rondes; bouw op naar 3 als je techniek goed blijft.</p><div class="item"><h3>Push-ups</h3><p>8–12 per ronde</p></div><div class="item"><h3>Sit-ups</h3><p>3 × 1 minuut • gebruik de stopwatch</p></div><div class="item"><h3>Squats</h3><p>15 per ronde</p></div><div class="item"><h3>Burpees</h3><p>4–6 per ronde • stap terug indien nodig</p></div><div class="item"><h3>TRX row op 45°</h3><p>6–10 per ronde</p></div><div class="item"><h3>Roeimachine</h3><p>6–8 min techniek en gelijkmatig tempo</p></div></div>
+<div class="card"><h2>Opbouw richting eind april</h2><p class="muted">Weken 1–4: basis en techniek • 5–8: volume opbouwen • 9–12: tempo en één-minuutsets • 13–16: testgericht oefenen • 17–20: oefentests en herstel. Elke vierde week eventueel 25–30% minder sets.</p></div>
+<div class="card"><h2>Schouderbelasting</h2><p class="muted">Bouw rustig op en train binnen een comfortabele bewegingsuitslag. Schaal terug bij scherpe pijn of klachten die de volgende dag duidelijk erger zijn. Laat aanhoudende of toenemende klachten beoordelen.</p></div>
+</section>
+<section id="morepage">
+<div class="card"><h2>Meer functies</h2><p class="muted">Extra hulpmiddelen voor je PROFIT-voorbereiding.</p>
+<div class="more-grid">
+<button class="tile" data-goto="timerpage"><span>⏱</span><b>Stopwatch</b><small>1-minuut sit-up test</small></button>
+<button class="tile" data-goto="testpage"><span>✓</span><b>PROFIT-test</b><small>Registreer je testresultaten</small></button>
+<button class="tile" data-goto="logpage"><span>＋</span><b>Log training</b><small>Bewaar je trainingssessie</small></button>
+</div></div></section>
+<section id="timerpage"><div class="card"><h2>PROFIT stopwatch</h2><p class="muted">Timer van 60 seconden voor de onderdelen die je op tijd uitvoert.</p><div class="timer"><div class="clock" id="clock">01:00</div><div class="muted" id="timerstatus">Klaar om te starten</div><button class="btn primary" id="start">Start</button><button class="btn" id="reset">Reset</button></div>
+<div class="twocol"><div><label for="timerExercise">Onderdeel</label><select id="timerExercise"><option>Sit-ups</option><option>Push-ups</option><option>Squats</option><option>Burpees</option><option>TRX 45°</option></select></div><div><label for="timerCount">Aantal herhalingen</label><input id="timerCount" type="number" min="0" placeholder="Bijv. 34"></div></div><button class="btn full" id="saveTimer">Bewaar resultaat in log</button><p class="muted" id="timerMsg"></p></div></section>
+<section id="testpage">
+<div class="card"><h2>Volledige PROFIT-oefentest</h2><p class="muted">Vul na een oefentest je resultaten in. Je kunt meerdere testen bewaren en vergelijken met de doelen.</p>
+<div class="twocol"><div><label for="testDate">Datum</label><input id="testDate" type="date"></div><div><label for="testRun">1600 meter (mm:ss)</label><input id="testRun" placeholder="07:50"></div><div><label for="testRow">Roeien 500 meter (mm:ss)</label><input id="testRow" placeholder="01:40"></div><div><label for="testPush">Push-ups (1 min)</label><input id="testPush" type="number" min="0" placeholder="30"></div><div><label for="testSit">Sit-ups (1 min)</label><input id="testSit" type="number" min="0" placeholder="40"></div><div><label for="testSquat">Squats (1 min)</label><input id="testSquat" type="number" min="0" placeholder="45"></div><div><label for="testBurpee">Burpees (1 min)</label><input id="testBurpee" type="number" min="0" placeholder="15"></div><div><label for="testTrx">TRX 45° herhalingen</label><input id="testTrx" type="number" min="0" placeholder="12"></div></div>
+<button class="btn primary full" id="saveTest">Bewaar PROFIT-test</button><p class="muted" id="testMsg"></p></div>
+<div class="card"><h2>Testgeschiedenis</h2><div id="testHistory" class="muted">Nog geen volledige testen opgeslagen.</div></div>
+</section>
+
+<section id="exercises">
+<div class="card"><h2>Oefeningenbibliotheek</h2><p class="muted">Tik op een oefening voor een visuele uitleg, de uitvoering en de belangrijkste aandachtspunten. De illustraties zijn schematische voorbeelden; stel het apparaat altijd af op jouw lichaamslengte.</p>
+<div class="exercise-grid" id="exerciseGrid"></div></div>
+<div class="card hidden" id="exerciseDetail"><div class="row"><h2 id="exerciseTitle">Oefening</h2><button class="btn" id="closeExercise">Terug</button></div><div class="guide-visual" id="exerciseVisual"></div><div class="item"><h3>Uitvoering</h3><ol id="exerciseSteps" class="muted"></ol></div><div class="item"><h3>Spiergroepen</h3><div id="exerciseMuscles"></div></div><div class="notice" id="exerciseTips"></div></div>
+</section>
+<section id="logpage"><div class="card"><h2>Training registreren</h2><label>Datum</label><input id="date" type="date"><label>Trainingsdag</label><select id="day"><option>Dinsdag</option><option>Donderdag</option><option>Zaterdag</option><option>Extra training</option></select>
+<div class="twocol"><div><label>Sit-ups / 1 min</label><input id="situps" type="number" min="0"></div><div><label>Push-ups / 1 min</label><input id="pushups" type="number" min="0"></div><div><label>Squats / 1 min</label><input id="squats" type="number" min="0"></div><div><label>Burpees / 1 min</label><input id="burpees" type="number" min="0"></div><div><label>TRX 45° herhalingen</label><input id="trx" type="number" min="0"></div><div><label>Hardlopen (meters)</label><input id="run" type="number" min="0"></div><div><label>1600 m tijd (mm:ss)</label><input id="runTime" placeholder="08:30"></div><div><label>Roeien 500 m (mm:ss)</label><input id="rowTime" placeholder="02:05"></div></div>
+<label>Gewichten, sets en opmerkingen</label><textarea id="notes" rows="3" placeholder="Bijv. chest press 30 kg 3×10; schouder voelde goed"></textarea><button class="btn primary full" id="saveLog">Training opslaan</button><p class="muted" id="logMsg"></p></div>
+<div class="card"><div class="row"><h2>Trainingsgeschiedenis</h2><button class="btn" id="export">CSV export</button></div><div id="history" class="muted">Nog geen trainingen opgeslagen.</div></div></section>
+<section id="progress"><div class="card"><h2>Jouw beste resultaten</h2><p class="muted">Balken tonen je beste geregistreerde resultaat ten opzichte van het doel.</p><div id="metrics" class="grid"></div></div>
+<div class="card"><h2>Sit-ups — ontwikkeling</h2><canvas id="chart" width="640" height="250"></canvas><p class="muted" id="chartHint">Log je sit-ups om je ontwikkeling te zien.</p></div>
+<div class="card"><h2>Laatste training</h2><p class="muted" id="latest">Nog geen training geregistreerd.</p></div>
+<div class="card"><button class="btn danger full" id="clear">Wis alle opgeslagen gegevens</button><p class="muted">Dit wist trainingen en testen. Exporteer eerst je gegevens als je ze wilt bewaren.</p></div></section>
+<footer>PROFIT Coach • Data staat lokaal in deze browser op dit toestel. Exporteer regelmatig een CSV-back-up.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let records=JSON.parse(localStorage.getItem('profitCoachRecords')||'[]');
+let tests=JSON.parse(localStorage.getItem('profitCoachTests')||'[]');
+const today=new Date().toISOString().slice(0,10);
+['date','quickDate','testDate'].forEach(id=>$(id).value=today);
+const pageNames={0:'Zondag',1:'Maandag',2:'Dinsdag',3:'Woensdag',4:'Donderdag',5:'Vrijdag',6:'Zaterdag'};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.page));if(b.dataset.page==='progress')renderProgress();if(b.dataset.page==='logpage')renderHistory();if(b.dataset.page==='testpage')renderTests();if(b.dataset.page==='dash')renderDash()});
+function save(){localStorage.setItem('profitCoachRecords',JSON.stringify(records));localStorage.setItem('profitCoachTests',JSON.stringify(tests))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toSeconds(v){if(!v)return 0;let m=String(v).match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):0}
+function fmtTime(sec){return sec?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'—'}
+function renderDash(){
+ let day=new Date().getDay(),plan=({2:'Vandaag: hardlopen + bovenlichaam. Begin met je intervaltraining.',4:'Vandaag: benen + buik. Werk gecontroleerd en houd je sit-upsets technisch strak.',6:'Vandaag: PROFIT-circuit. Start met 2 rondes en bouw alleen op als je techniek goed blijft.'})[day]||`Volgende vaste training: ${day<2?'dinsdag':day<4?'donderdag':day<6?'zaterdag':'dinsdag'}.`;
+ $('todayPlan').textContent=plan;$('dashCount').textContent=records.length;$('dashTests').textContent=tests.length;
+ let sit=Math.max(34,...records.map(r=>Number(r.situps)||0),...tests.map(t=>Number(t.sit)||0));$('dashSit').textContent=`${sit} / 40`;$('dashSitSub').textContent=`${Math.min(100,Math.round(sit/40*100))}% van je doel`;
+ let last=records[0];$('dashLast').textContent=last?last.date.slice(5):'—';$('dashLastSub').textContent=last?last.day:'Nog geen training';
+}
+$('quickSave').onclick=()=>{let v=$('quickSit').value;if(v===''){$('quickMsg').textContent='Vul je aantal sit-ups in.';return}records.unshift({date:$('quickDate').value,day:'Sit-upmeting',situps:v,notes:'Snelle sit-upregistratie'});save();$('quickMsg').textContent='Sit-upscore opgeslagen!';$('quickSit').value='';renderDash();renderProgress()};
+$('saveLog').onclick=()=>{let r={date:$('date').value,day:$('day').value};['situps','pushups','squats','burpees','trx','run','runTime','rowTime','notes'].forEach(k=>r[k]=$(k).value);if(!r.date){$('logMsg').textContent='Vul een datum in.';return}records.unshift(r);save();$('logMsg').textContent='Training opgeslagen!';renderHistory();renderProgress();renderDash()};
+function renderHistory(){$('history').innerHTML=records.length?records.slice(0,15).map(r=>`<div class="historyrow"><b>${esc(r.date)} — ${esc(r.day)}</b><br>Sit-ups: ${esc(r.situps||'—')} · Push-ups: ${esc(r.pushups||'—')} · Squats: ${esc(r.squats||'—')}<br><span class="muted">${esc(r.notes||'')}</span></div>`).join(''):'Nog geen trainingen opgeslagen.'}
+function best(k){let a=records.map(r=>Number(r[k])).concat(tests.map(t=>Number(t[k==='situps'?'sit':k==='pushups'?'push':k==='squats'?'squat':k==='burpees'?'burpee':k==='trx'?'trx':'')])).filter(n=>n>0);return a.length?Math.max(...a):0}
+function renderProgress(){let goals=[['Sit-ups','situps',40],['Push-ups','pushups',30],['Squats','squats',45],['Burpees','burpees',15],['TRX 45°','trx',12],['Hardlopen (m)','run',1600]];
+ $('metrics').innerHTML=goals.map(([name,key,target])=>{let v=best(key),p=Math.min(100,v/target*100);return `<div class="stat"><small>${name}</small><strong>${v||'—'} / ${target}</strong><div class="bar"><span style="width:${p}%"></span></div><small>${Math.round(p)}% van doel</small></div>`}).join('');
+ let last=records[0];$('latest').textContent=last?`${last.date} (${last.day}) — sit-ups ${last.situps||'—'}, push-ups ${last.pushups||'—'}, squats ${last.squats||'—'}, burpees ${last.burpees||'—'}, hardlopen ${last.run||'—'} m, roeien ${last.rowTime||'—'}.`:'Nog geen training geregistreerd.';drawChart()}
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#34445c';ctx.fillStyle='#aab8ca';ctx.font='13px sans-serif';for(let i=0;i<=4;i++){let y=20+i*(h-45)/4;ctx.beginPath();ctx.moveTo(42,y);ctx.lineTo(w-12,y);ctx.stroke();ctx.fillText(String(40-i*10),8,y+4)}let vals=records.filter(r=>Number(r.situps)>0).slice(0,10).reverse();if(!vals.length){$('chartHint').textContent='Log je sit-ups om je ontwikkeling te zien.';return}let maxX=w-65,step=vals.length===1?0:maxX/(vals.length-1);ctx.strokeStyle='#65d6a5';ctx.lineWidth=3;ctx.beginPath();vals.forEach((r,i)=>{let x=45+i*step,y=20+(40-Math.min(40,Number(r.situps)))/40*(h-45);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);ctx.fillStyle='#65d6a5';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#aab8ca';ctx.fillText(r.situps,x-7,h-8)});ctx.stroke();$('chartHint').textContent=`Laatste ${vals.length} geregistreerde sit-upresultaten (maximaal 10).`}
+$('saveTest').onclick=()=>{let t={date:$('testDate').value,run:$('testRun').value,row:$('testRow').value,push:$('testPush').value,sit:$('testSit').value,squat:$('testSquat').value,burpee:$('testBurpee').value,trx:$('testTrx').value};if(!t.date){$('testMsg').textContent='Vul een datum in.';return}if(!Object.values(t).some((v,i)=>i>0&&v!=='')){$('testMsg').textContent='Vul minimaal één testresultaat in.';return}tests.unshift(t);save();$('testMsg').textContent='PROFIT-test opgeslagen!';renderTests();renderDash();renderProgress()};
+function renderTests(){$('testHistory').innerHTML=tests.length?tests.slice(0,10).map(t=>`<div class="historyrow"><b>${esc(t.date)}</b><br>1600 m: ${esc(t.run||'—')} · Roeien: ${esc(t.row||'—')}<br>Push-ups: ${esc(t.push||'—')} · Sit-ups: ${esc(t.sit||'—')} · Squats: ${esc(t.squat||'—')} · Burpees: ${esc(t.burpee||'—')} · TRX: ${esc(t.trx||'—')}</div>`).join(''):'Nog geen volledige testen opgeslagen.'}
+let remaining=60,interval=null,running=false;$('start').onclick=()=>{if(running)return;running=true;$('timerstatus').textContent='Bezig — doorwerken!';interval=setInterval(()=>{remaining--;showClock();if(remaining<=0){clearInterval(interval);interval=null;running=false;$('timerstatus').textContent='Tijd! Noteer je herhalingen.';if(navigator.vibrate)navigator.vibrate([200,100,200]);}},1000)};
+function showClock(){$('clock').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`}
+$('reset').onclick=()=>{clearInterval(interval);interval=null;running=false;remaining=60;showClock();$('timerstatus').textContent='Klaar om te starten'};
+$('saveTimer').onclick=()=>{let count=$('timerCount').value;if(count===''){$('timerMsg').textContent='Vul eerst het aantal herhalingen in.';return}let key={'Sit-ups':'situps','Push-ups':'pushups','Squats':'squats','Burpees':'burpees','TRX 45°':'trx'}[$('timerExercise').value];records.unshift({date:today,day:'Stopwatch', [key]:count,notes:$('timerExercise').value+' stopwatch: '+count+' herhalingen'});save();$('timerMsg').textContent='Resultaat opgeslagen bij je voortgang.';renderProgress();renderDash()};
+$('export').onclick=()=>{let cols=['date','day','situps','pushups','squats','burpees','trx','run','runTime','rowTime','notes'];let csv=[cols.join(';'),...records.map(r=>cols.map(k=>'"'+String(r[k]||'').replace(/"/g,'""')+'"').join(';'))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='profit-coach-trainingen.csv';a.click();URL.revokeObjectURL(a.href);
+let tc=['date','run','row','push','sit','squat','burpee','trx'];let tsv=[tc.join(';'),...tests.map(t=>tc.map(k=>'"'+String(t[k]||'').replace(/"/g,'""')+'"').join(';'))].join('\n');let b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['\ufeff'+tsv],{type:'text/csv;charset=utf-8'}));b.download='profit-coach-testen.csv';b.click();URL.revokeObjectURL(b.href)};
+$('clear').onclick=()=>{if(confirm('Weet je zeker dat je alle trainingen en testen wilt wissen?')){records=[];tests=[];save();renderProgress();renderHistory();renderTests();renderDash()}};
+
+const exerciseData=[
+ {name:'Chest press',group:'Borst',type:'machine',muscles:['Borst','Triceps','Voorste schouders'],steps:['Stel de zitting zo af dat de handgrepen ongeveer op borsthoogte staan.','Houd je rug tegen de leuning en pak de handgrepen vast.','Duw rustig naar voren zonder je ellebogen hard op slot te zetten.','Laat het gewicht gecontroleerd terugkomen.'],tips:'Houd je schouders laag en ontspannen. Kies een pijnvrije bewegingsuitslag; forceer je eerder geblesseerde schouder niet.'},
+ {name:'Lat pulldown',group:'Rug',type:'pulldown',muscles:['Brede rugspier','Biceps'],steps:['Stel de kniesteun stevig af en pak de stang iets breder dan schouderbreedte.','Trek de stang richting bovenkant borst en beweeg je ellebogen omlaag.','Houd je romp rustig; trek niet achter je nek.','Laat de stang langzaam terug omhoog gaan.'],tips:'Niet zwaaien met je romp. Houd de beweging gecontroleerd.'},
+ {name:'Seated row',group:'Rug',type:'row',muscles:['Middenrug','Brede rugspier','Biceps'],steps:['Ga rechtop zitten met je voeten op de steunen.','Pak de handgreep vast en houd je borst rustig omhoog.','Trek de handgreep naar je buik en beweeg je ellebogen naar achteren.','Strek je armen gecontroleerd weer naar voren.'],tips:'Niet met je onderrug naar achteren rukken; beweeg vanuit je armen en schouderbladen.'},
+ {name:'Biceps curl machine',group:'Armen',type:'curl',muscles:['Biceps'],steps:['Stel de zitting zo af dat je bovenarmen goed op het kussen liggen.','Pak de grepen vast met je ellebogen op het steunvlak.','Buig je ellebogen en breng de grepen omhoog.','Laat langzaam zakken zonder het gewicht te laten vallen.'],tips:'Houd je bovenarmen op het kussen en maak geen zwaaiende beweging.'},
+ {name:'Triceps pushdown',group:'Armen',type:'pushdown',muscles:['Triceps'],steps:['Bevestig een rechte stang of touw aan de hoge kabel.','Houd je ellebogen dicht bij je zij.','Duw de handgreep omlaag tot je armen bijna gestrekt zijn.','Kom gecontroleerd terug tot je onderarmen ongeveer horizontaal zijn.'],tips:'Houd je schouders ontspannen en beweeg vooral vanuit je ellebogen.'},
+ {name:'Leg press',group:'Benen',type:'legpress',muscles:['Quadriceps','Bilspieren','Hamstrings'],steps:['Plaats je voeten ongeveer op schouderbreedte op het voetplateau.','Ontgrendel het apparaat en laat het gewicht rustig zakken.','Zak zover als comfortabel kan zonder dat je bekken loskomt van de rugleuning.','Duw het plateau weg zonder je knieën hard op slot te zetten.'],tips:'Houd je knieën in lijn met je voeten. Gebruik een gewicht waarmee je de beweging beheerst.'},
+ {name:'Leg extension',group:'Benen',type:'extension',muscles:['Quadriceps'],steps:['Stel de rugleuning en rol zo af dat de rol net boven je enkels zit.','Houd de handgrepen vast en strek je knieën rustig.','Pauzeer kort bovenin.','Laat het gewicht langzaam zakken.'],tips:'Maak geen zwaaiende beweging en kies een comfortabel bewegingsbereik.'},
+ {name:'Seated leg curl',group:'Benen',type:'curlleg',muscles:['Hamstrings'],steps:['Stel de rugleuning en bovenbeensteun goed af.','Plaats je onderbenen voor de rol volgens de instellingen van het apparaat.','Buig je knieën en trek de rol gecontroleerd naar beneden/achter.','Laat langzaam terugkomen.'],tips:'Houd je heupen tegen de zitting en voorkom dat je onderrug meebeweegt.'},
+ {name:'Calf raise machine',group:'Benen',type:'calf',muscles:['Kuitspieren'],steps:['Plaats de bal van je voeten op het plateau en houd je knieën licht gestrekt.','Laat je hielen rustig zakken tot een comfortabele rek.','Duw jezelf omhoog op je tenen.','Laat gecontroleerd zakken.'],tips:'Gebruik een rustige volledige beweging; stuiter niet onderin.'},
+ {name:'Abdominal crunch machine',group:'Buik',type:'crunch',muscles:['Buikspieren'],steps:['Stel de zitting en schoudersteunen af volgens het apparaat.','Span je buikspieren aan en beweeg je ribben richting je bekken.','Houd kort vast zonder aan je nek te trekken.','Kom langzaam terug naar de startpositie.'],tips:'Maak de beweging vanuit je romp en adem uit tijdens het aanspannen.'},
+ {name:'Sit-ups',group:'Buik',type:'situp',muscles:['Buikspieren','Heupbuigers'],steps:['Ga op je rug liggen met je knieën gebogen en voeten stabiel.','Span je buik aan en kom gecontroleerd omhoog.','Kom terug tot je schouderbladen de vloer raken.','Houd een gelijkmatig tempo aan tijdens de test van één minuut.'],tips:'Stop bij pijn in nek of rug. Oefen eerst technisch en bouw het aantal herhalingen geleidelijk op.'},
+ {name:'Push-ups',group:'PROFIT',type:'pushup',muscles:['Borst','Triceps','Schouders','Core'],steps:['Plaats je handen iets breder dan schouderbreedte.','Houd je lichaam in een rechte lijn van hoofd tot hielen.','Zak gecontroleerd met je borst richting de vloer.','Duw jezelf weer omhoog.'],tips:'Kies zo nodig een hogere steun om de beweging lichter te maken. Let op je schoudercomfort.'},
+ {name:'Squats',group:'PROFIT',type:'squat',muscles:['Quadriceps','Bilspieren','Core'],steps:['Zet je voeten ongeveer op schouderbreedte.','Duw je heupen naar achteren en buig je knieën.','Houd je voeten plat en knieën in lijn met je tenen.','Duw jezelf gecontroleerd omhoog.'],tips:'Zak alleen zo diep als je met goede controle kunt. Houd je romp stabiel.'},
+ {name:'Burpees',group:'PROFIT',type:'burpee',muscles:['Benen','Borst','Schouders','Core'],steps:['Zak door je knieën en plaats je handen op de vloer.','Stap je voeten één voor één naar achteren.','Stap weer naar voren en kom rechtop staan.','Voeg pas een sprong toe als je dit goed beheerst.'],tips:'Voor conditie en techniek is de stapvariant prima. Houd rekening met je schouder.'},
+ {name:'TRX row 45°',group:'PROFIT',type:'trx',muscles:['Rug','Biceps','Core'],steps:['Pak de TRX-handgrepen vast en leun achterover tot ongeveer 45 graden.','Houd je lichaam recht en span je buik aan.','Trek je borst richting je handen.','Laat jezelf gecontroleerd terugzakken.'],tips:'Hoe horizontaler je staat, hoe zwaarder de oefening. Kies een hoek waarbij je techniek goed blijft.'},
+ {name:'Roeimachine',group:'PROFIT',type:'rower',muscles:['Benen','Rug','Armen','Core'],steps:['Zet je voeten vast en pak de handgreep ontspannen vast.','Duw eerst met je benen.','Leun daarna licht achterover en trek de handgreep naar je onderribben.','Strek je armen, kom met je romp naar voren en buig daarna je knieën.'],tips:'Volgorde bij de haal: benen — romp — armen. Terug: armen — romp — benen.'}
+];
+function exerciseSvg(type,phase){
+ const person = (x,y,pose)=>`<circle cx="${x}" cy="${y}" r="9" fill="#d9e7f5"/><path d="M ${x} ${y+10} l 0 34 M ${x} ${y+22} l -17 13 M ${x} ${y+22} l 17 13 M ${x} ${y+44} l -12 23 M ${x} ${y+44} l 12 23" stroke="#d9e7f5" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+ let machine='<path d="M20 130 V20 M20 130 H220" stroke="#7890aa" stroke-width="5"/>';
+ let body=person(120,42);
+ let extra='';
+ if(type==='legpress')extra='<path d="M155 88 L185 108 L205 82" stroke="#d9e7f5" stroke-width="8" fill="none"/><path d="M185 55 L210 25" stroke="#65d6a5" stroke-width="5"/>';
+ else if(type==='pulldown')extra='<path d="M65 15 V28 H175 V15 M120 28 V42" stroke="#65d6a5" stroke-width="5" fill="none"/><path d="M103 65 L90 30 M137 65 L150 30" stroke="#d9e7f5" stroke-width="6"/>';
+ else if(type==='row'||type==='trx')extra='<path d="M90 64 L65 92 M150 64 L175 92" stroke="#65d6a5" stroke-width="6"/>';
+ else if(type==='pushdown')extra='<path d="M120 15 V55 M120 55 L110 95 M120 55 L130 95" stroke="#65d6a5" stroke-width="5" fill="none"/>';
+ else if(type==='curl'||type==='curlleg')extra='<path d="M103 65 L88 78 L105 92 M137 65 L152 78 L135 92" stroke="#65d6a5" stroke-width="6" fill="none"/>';
+ else if(type==='extension'||type==='calf')extra='<path d="M120 86 L160 105 L195 105" stroke="#65d6a5" stroke-width="7" fill="none"/>';
+ else if(type==='crunch'||type==='situp')extra='<path d="M75 110 Q120 55 165 110" stroke="#65d6a5" stroke-width="6" fill="none"/>';
+ else if(type==='squat'||type==='burpee'||type==='pushup')extra='<path d="M105 85 L85 110 L105 130 M135 85 L155 110 L135 130" stroke="#65d6a5" stroke-width="7" fill="none"/>';
+ else if(type==='rower')extra='<path d="M55 110 L185 110 M90 95 L145 95 M145 95 L185 35" stroke="#65d6a5" stroke-width="5" fill="none"/>';
+ return `<svg viewBox="0 0 240 150" role="img" aria-label="Schematische illustratie ${type}"><rect width="240" height="150" rx="10" fill="#0d1929"/>${machine}${body}${extra}<text x="120" y="145" text-anchor="middle" fill="#8ed8ff" font-size="10">${phase==='start'?'STARTPOSITIE':'EINDPOSITIE'}</text></svg>`;
+}
+function renderExerciseLibrary(){
+ $('exerciseGrid').innerHTML=exerciseData.map((e,i)=>`<button class="exercise-card" data-exercise="${i}">${exerciseSvg(e.type,'start')}<b>${e.name}</b><small>${e.group} · Bekijk uitleg →</small></button>`).join('');
+ document.querySelectorAll('[data-exercise]').forEach(b=>b.onclick=()=>openExercise(Number(b.dataset.exercise)));
+}
+function openExercise(i){let e=exerciseData[i];$('exerciseDetail').classList.remove('hidden');$('exerciseTitle').textContent=e.name;$('exerciseVisual').innerHTML=`<figure>${exerciseSvg(e.type,'start')}<figcaption>1. Beginpositie</figcaption></figure><figure>${exerciseSvg(e.type,'end')}<figcaption>2. Eindpositie</figcaption></figure>`;$('exerciseSteps').innerHTML=e.steps.map(s=>`<li>${s}</li>`).join('');$('exerciseMuscles').innerHTML=e.muscles.map(m=>`<span class="muscle-tag">${m}</span>`).join('');$('exerciseTips').textContent=e.tips;$('exerciseDetail').scrollIntoView({behavior:'smooth',block:'start'});}
+$('closeExercise').onclick=()=>{$('exerciseDetail').classList.add('hidden');$('exerciseGrid').scrollIntoView({behavior:'smooth',block:'start'})};
+
+
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.goto;const target=document.querySelector(`.nav button[data-page="${id}"]`);if(target)target.click();}));
+
+renderExerciseLibrary();renderHistory();renderProgress();renderTests();renderDash();
+</script></body></html>
